@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>มีของขวัญมาเซอร์ไพรซ์ 🎁❤️</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET (PURE CSS, ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      --pink-primary: #ff5c8a;
+      --pink-deep: #e6396b;
+      --pink-soft: #ff8fab;
+      --pink-pale: #fff0f5;
+      --rose-gold-1: #ff9ebb;
+      --rose-gold-2: #f48fb1;
+      --rose-gold-3: #e06d93;
+      --gold-light: #ffe49e;
+      --gold-main: #ffd166;
+      --gold-dark: #f0a830;
+      --text-main: #2d2432;
+      --text-muted: #6b5b73;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --border-soft: rgba(255, 143, 171, 0.28);
+      --shadow-pink: 0 22px 45px -12px rgba(230, 57, 107, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Noto Sans Thai", "Sarabun", sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 194, 214, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(255, 224, 158, 0.45) 0%, transparent 42%),
+        linear-gradient(145deg, #fff2f7 0%, #ffe6ef 48%, #fff6e6 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px 24px;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    /* ==========================================================================
+       2. AMBIENT FLOATING HEARTS & FULL-SCREEN CONFETTI LAYER (pointer-events: none)
+       ========================================================================== */
+    #ambient-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .bg-particle {
+      position: absolute;
+      bottom: -40px;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(12vh) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.48;
+      }
+      85% {
+        opacity: 0.48;
+      }
+      100% {
+        transform: translateY(-112vh) rotate(360deg) scale(1.12);
+        opacity: 0;
+      }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* ==========================================================================
+       3. TOP BAR CONTROLS
+       ========================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 130, 168, 0.3);
+      box-shadow: 0 6px 18px rgba(230, 57, 107, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink-deep);
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.muted {
+      color: #9b8ca3;
+    }
+
+    .settings-pill-btn {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 130, 168, 0.35);
+      box-shadow: 0 6px 18px rgba(230, 57, 107, 0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--pink-deep);
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .settings-pill-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .settings-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       4. MAIN STAGE & SCALED-UP PRE-OPEN COMPOSITION (iPad Air 5 & Desktop)
+       ========================================================================== */
+    .main-stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Expanded Pre-Open Stage to fill viewport harmoniously without excess bottom space */
+    #closed-section {
+      width: 100%;
+      max-width: 660px;
+      min-height: calc(100dvh - 52px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 46px 16px 16px;
+      gap: 14px;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    #closed-section.is-hidden {
+      display: none;
+    }
+
+    .pre-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 122, 162, 0.3);
+      box-shadow: 0 6px 16px rgba(247, 59, 114, 0.1);
+      color: var(--pink-deep);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pre-title {
+      font-size: clamp(32px, 5.2vw, 48px);
+      font-weight: 800;
+      line-height: 1.18;
+      color: #261b2d;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.8);
+      margin-top: 2px;
+    }
+
+    .pre-subtitle {
+      font-size: clamp(18px, 2.8vw, 24px);
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* Gift Box Stage: Larger dimensions & playful idle bounce (does NOT open on click) */
+    .gift-stage {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+      user-select: none;
+      margin: 2px 0 4px;
+    }
+
+    .gift-wrapper {
+      position: relative;
+      width: 280px;
+      height: 270px;
+      animation: playfulBounce 2.5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .gift-stage.is-open .gift-wrapper {
+      animation: none;
+    }
+
+    @keyframes playfulBounce {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+      }
+      16% {
+        transform: translateY(-13px) rotate(-3.5deg) scale(1.02);
+      }
+      32% {
+        transform: translateY(0) rotate(3.5deg) scale(0.99);
+      }
+      48% {
+        transform: translateY(-8px) rotate(-2deg) scale(1.01);
+      }
+      64% {
+        transform: translateY(0) rotate(1.5deg) scale(1);
+      }
+    }
+
+    /* Soft Ground Shadow beneath Gift Box */
+    .box-ground-shadow {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(214, 51, 108, 0.28) 0%, transparent 72%);
+      z-index: 5;
+      transition: all 0.6s ease;
+    }
+
+    .gift-stage.is-open .box-ground-shadow {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    /* Gift Box Base (Scaled Up) */
+    .box-body {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 236px;
+      height: 168px;
+      background: linear-gradient(150deg, #ff749e 0%, #ff477e 52%, #e62e66 100%);
+      border-radius: 20px 20px 28px 28px;
+      box-shadow:
+        0 24px 42px -12px rgba(230, 46, 102, 0.42),
+        inset 0 -10px 20px rgba(153, 18, 66, 0.26),
+        inset 0 8px 14px rgba(255, 255, 255, 0.38);
+      z-index: 12;
+      overflow: hidden;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.65s ease;
+    }
+
+    /* Vertical Gold Ribbon on Base */
+    .box-body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 100%;
+      background: linear-gradient(90deg, #ffe7a8 0%, #ffd166 52%, #ebb038 100%);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Horizontal Subtle Ribbon Trim */
+    .box-body::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent);
+    }
+
+    .box-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.3) 2.2px, transparent 2.2px);
+      background-size: 22px 22px;
+      opacity: 0.75;
+    }
+
+    /* Box Lid (Scaled Up) */
+    .box-lid {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 262px;
+      height: 54px;
+      background: linear-gradient(150deg, #ff85a9 0%, #ff5286 58%, #e8356c 100%);
+      border-radius: 17px;
+      box-shadow:
+        0 12px 22px rgba(190, 24, 93, 0.26),
+        inset 0 5px 10px rgba(255, 255, 255, 0.48);
+      z-index: 22;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.7s ease;
+    }
+
+    /* Vertical Gold Ribbon on Lid */
+    .box-lid::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 100%;
+      background: linear-gradient(90deg, #ffe7a8 0%, #ffd166 52%, #ebb038 100%);
+    }
+
+    /* Cute Oversized Bow on Lid */
+    .box-bow {
+      position: absolute;
+      top: -38px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 128px;
+      height: 46px;
+      z-index: 26;
+    }
+
+    .bow-left, .bow-right {
+      position: absolute;
+      bottom: 3px;
+      width: 58px;
+      height: 40px;
+      background: linear-gradient(135deg, #fff0ba 0%, #ffd166 55%, #f5a623 100%);
+      border-radius: 55% 55% 12% 55%;
+      box-shadow:
+        0 4px 10px rgba(217, 119, 6, 0.2),
+        inset 0 -4px 8px rgba(180, 83, 9, 0.25);
+    }
+
+    .bow-left {
+      left: 4px;
+      transform: rotate(-18deg);
+    }
+
+    .bow-right {
+      right: 4px;
+      border-radius: 55% 55% 55% 12%;
+      transform: rotate(18deg);
+    }
+
+    .bow-knot {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 32px;
+      height: 28px;
+      background: linear-gradient(180deg, #ffe08a 0%, #f59e0b 100%);
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+      z-index: 2;
+    }
+
+    /* Inner Radiant Glow when Opening */
+    .box-glow {
+      position: absolute;
+      top: 85px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.45);
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle, rgba(255, 246, 194, 0.98) 0%, rgba(255, 175, 204, 0.52) 55%, transparent 76%);
+      border-radius: 50%;
+      opacity: 0;
+      z-index: 16;
+      pointer-events: none;
+      transition: transform 0.75s ease-out, opacity 0.7s ease-out;
+    }
+
+    /* Open State Box Animation */
+    .gift-stage.is-open .box-lid {
+      transform: translateX(-28%) translateY(-145px) rotate(-30deg) scale(0.92);
+      opacity: 0;
+    }
+
+    .gift-stage.is-open .box-body {
+      transform: translateX(-50%) translateY(45px) scale(0.86);
+      opacity: 0;
+    }
+
+    .gift-stage.is-open .box-glow {
+      opacity: 1;
+      transform: translateX(-50%) scale(2.4);
+    }
+
+    /* Pink-Rose-Gold "Open" Trigger Button (Exclusive Opening Control) */
+    .open-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 210px;
+      padding: 15px 38px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #ff6b9d 0%, #f472b6 48%, #e85d8a 100%);
+      color: #ffffff;
+      font-size: clamp(19px, 2.6vw, 23px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 2px solid rgba(255, 232, 240, 0.85);
+      box-shadow:
+        0 14px 28px -6px rgba(232, 93, 138, 0.52),
+        inset 0 2px 6px rgba(255, 255, 255, 0.45);
+      animation: openButtonPulse 2.2s ease-in-out infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.35s ease;
+    }
+
+    .open-action-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow:
+        0 18px 34px -6px rgba(232, 93, 138, 0.62),
+        inset 0 2px 8px rgba(255, 255, 255, 0.55);
+    }
+
+    .open-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .open-action-btn.is-fading {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes openButtonPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.045);
+      }
+    }
+
+    /* ==========================================================================
+       5. PRESERVED POST-OPEN REVEAL CARD (17.5px / 1.75 line-height, left-aligned)
+       ========================================================================== */
+    #opened-section {
+      width: 100%;
+      max-width: 520px;
+      opacity: 0;
+      transform: translateY(34px) scale(0.94);
+      pointer-events: none;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #opened-section.is-hidden {
+      display: none;
+    }
+
+    #opened-section.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .reveal-card {
+      position: relative;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 28px 24px 26px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-pink);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .reveal-card {
+        padding: 32px 32px 28px;
+      }
+    }
+
+    .card-top-ribbon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #ff5c8a 0%, #ff8fab 50%, #ffd166 100%);
+    }
+
+    .reveal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      background: #fff0f5;
+      color: var(--pink-deep);
+      border: 1px solid rgba(255, 130, 168, 0.25);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .reveal-title {
+      font-size: clamp(24px, 3.8vw, 32px);
+      font-weight: 800;
+      color: #d6285a;
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .gift-image-frame {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 20px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fff0f5 0%, #fff7e6 100%);
+      border: 4px solid #ffe3ec;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05), 0 10px 24px rgba(230, 57, 107, 0.12);
+    }
+
+    .gift-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .gift-image-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    .corner-heart {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    /* Preserved Gift Description Area: 17.5px, 1.75 line-height, left-aligned, readable */
+    .description-box {
+      background: rgba(255, 244, 248, 0.85);
+      border: 1px solid rgba(255, 143, 171, 0.25);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      max-height: 260px;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .description-text {
+      font-size: 17.5px;
+      line-height: 1.75;
+      color: #2d2432;
+      text-align: left;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-celebrate {
+      flex: 1 1 160px;
+      padding: 12px 20px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #ff5c8a 0%, #e6396b 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 18px rgba(230, 57, 107, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s ease;
+    }
+
+    .btn-celebrate:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-celebrate:active {
+      transform: scale(0.96);
+    }
+
+    .btn-reset {
+      padding: 12px 20px;
+      border-radius: 9999px;
+      background: #f3eef6;
+      color: #55485c;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .btn-reset:hover {
+      background: #e8e0ed;
+    }
+
+    .btn-reset:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       6. SETTINGS MODAL & 600-CHAR COUNTER
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(34, 20, 40, 0.45);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(24, 12, 32, 0.28);
+      border: 1px solid #ffe0ea;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #ffe6ef;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #261b2d;
+    }
+
+    .modal-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      color: #7c6d85;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: #f5eff8;
+      color: #261b2d;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #362840;
+      margin-bottom: 7px;
+    }
+
+    .upload-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 18px;
+      background: #fff5f8;
+      border: 1px solid #ffd6e4;
+      margin-bottom: 10px;
+    }
+
+    .upload-thumb {
+      width: 66px;
+      height: 66px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid #ffc2d6;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--pink-primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .upload-btn:hover {
+      background: var(--pink-deep);
+    }
+
+    .upload-btn:active {
+      transform: scale(0.96);
+    }
+
+    .upload-hint {
+      font-size: 12px;
+      color: #877691;
+      margin-top: 5px;
+    }
+
+    .text-input, .textarea-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #e5dce9;
+      font-size: 15px;
+      color: #261b2d;
+      background: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .text-input:focus, .textarea-input:focus {
+      outline: none;
+      border-color: var(--pink-primary);
+      box-shadow: 0 0 0 3px rgba(255, 92, 138, 0.15);
+    }
+
+    .textarea-input {
+      min-height: 135px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .char-counter-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #7c6d85;
+    }
+
+    .char-counter-row.near-limit {
+      color: var(--pink-deep);
+      font-weight: 700;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-save {
+      flex: 1 1 200px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff5c8a 0%, #e6396b 100%);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(230, 57, 107, 0.26);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-save:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-save:active {
+      transform: scale(0.97);
+    }
+
+    .btn-default-reset {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: #f2edf5;
+      color: #5b4d63;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-default-reset:hover {
+      background: #e6deeb;
+    }
+
+    /* ==========================================================================
+       7. TOAST NOTIFICATION (NO alert() OR confirm())
+       ========================================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      z-index: 80;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast-inner {
+      padding: 10px 18px;
+      border-radius: 9999px;
+      background: rgba(38, 27, 45, 0.92);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE ADJUSTMENTS FOR COMPACT PHONES & IPAD LANDSCAPE
+       ========================================================================== */
+    @media (max-width: 480px) {
+      .gift-stage {
+        height: 270px;
+      }
+      .gift-wrapper {
+        transform: scale(0.88);
+      }
+      @keyframes playfulBounce {
+        0%, 100% {
+          transform: scale(0.88) translateY(0) rotate(0deg);
+        }
+        16% {
+          transform: scale(0.9) translateY(-12px) rotate(-3.5deg);
+        }
+        32% {
+          transform: scale(0.87) translateY(0) rotate(3.5deg);
+        }
+        48% {
+          transform: scale(0.89) translateY(-8px) rotate(-2deg);
+        }
+        64% {
+          transform: scale(0.88) translateY(0) rotate(1.5deg);
+        }
+      }
+      .settings-pill-btn span {
+        display: none;
+      }
+      .settings-pill-btn {
+        width: 44px;
+        padding: 0;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-screen Confetti & Heart Burst Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Ambient Hearts Layer -->
+  <div id="ambient-hearts" aria-hidden="true"></div>
+
+  <!-- Top Controls -->
+  <header class="top-bar">
+    <button id="sound-toggle-btn" type="button" class="icon-btn" title="เปิด/ปิดเสียงเอฟเฟกต์" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์">
+      <svg id="sound-on-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="sound-off-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <button id="open-settings-btn" type="button" class="settings-pill-btn" title="ตั้งค่ารูปของขวัญและข้อความ">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+      <span>ตั้งค่าเซอร์ไพรซ์</span>
+    </button>
+  </header>
+
+  <!-- Main Interactive Stage -->
+  <main class="main-stage">
+
+    <!-- Expanded Pre-Open View -->
+    <section id="closed-section" aria-label="หน้าก่อนเปิดกล่องของขวัญ">
+      <div class="pre-badge">
+        <span>✨ Only For INDY ✨</span>
+      </div>
+
+      <h1 id="pre-open-title" class="pre-title">Happy First Anniversary</h1>
+      <p id="pre-open-subtitle" class="pre-subtitle">สุขสันต์วันครบรอบ 1 ปี</p>
+
+      <!-- Playful Gift Box (Clicking the box itself does NOT open it) -->
+      <div id="gift-box-visual" class="gift-stage" aria-hidden="true">
+        <div class="box-ground-shadow"></div>
+        <div class="gift-wrapper">
+          <div class="box-glow"></div>
+          <div class="box-lid">
+            <div class="box-bow">
+              <div class="bow-left"></div>
+              <div class="bow-right"></div>
+              <div class="bow-knot"></div>
+            </div>
+          </div>
+          <div class="box-body">
+            <div class="box-dots"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exclusive Pink-Rose-Gold "Open" Trigger Button -->
+      <button id="open-gift-btn" type="button" class="open-action-btn">
+        <span>🎁</span>
+        <span>Open</span>
+      </button>
+    </section>
+
+    <!-- Preserved Post-Open Reveal Card -->
+    <section id="opened-section" class="is-hidden" aria-label="การ์ดเปิดของขวัญเซอร์ไพรซ์">
+      <div class="reveal-card">
+        <div class="card-top-ribbon"></div>
+
+        <div class="reveal-badge">
+          <span>🎉 เซอร์ไพรซ์! 🎉</span>
+        </div>
+
+        <h2 id="display-title" class="reveal-title">สุขสันต์วันพิเศษนะคนเก่ง ❤️</h2>
+
+        <div class="gift-image-frame">
+          <img id="display-gift-img" src="" alt="รูปภาพของขวัญเซอร์ไพรซ์" />
+          <div class="corner-heart" aria-hidden="true">💝</div>
+        </div>
+
+        <div class="description-box">
+          <p id="display-message" class="description-text"></p>
+        </div>
+
+        <div class="card-actions">
+          <button id="celebrate-more-btn" type="button" class="btn-celebrate">
+            <span>โปรยหัวใจอีก</span>
+            <span>💖</span>
+          </button>
+
+          <button id="reset-box-btn" type="button" class="btn-reset">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>ปิดกล่องใหม่</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span>🎀</span>
+          <h3 id="settings-modal-title">โหมดเตรียมเซอร์ไพรซ์</h3>
+        </div>
+        <button id="close-settings-btn" type="button" class="modal-close-btn" aria-label="ปิดหน้าต่างตั้งค่า">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="customizer-form">
+        <!-- 1. Gift Photo Upload or URL -->
+        <div class="form-group">
+          <label class="form-label">1. รูปภาพของขวัญเซอร์ไพรซ์ 🎁</label>
+          <div class="upload-row">
+            <img id="settings-img-preview" src="" alt="ตัวอย่างรูปของขวัญ" class="upload-thumb" />
+            <div>
+              <label for="image-file-input" class="upload-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span>เลือกรูปจากเครื่อง</span>
+              </label>
+              <input id="image-file-input" type="file" accept="image/*" style="display: none;" />
+              <div class="upload-hint">รองรับ JPG, PNG, WEBP, GIF</div>
+            </div>
+          </div>
+
+          <input id="image-url-input" type="url" class="text-input" placeholder="หรือวางลิงก์รูปภาพ (https://...)" />
+        </div>
+
+        <!-- 2. Recipient / Title -->
+        <div class="form-group">
+          <label for="title-input" class="form-label">2. หัวข้อ / ชื่อเรียกแฟน ✨</label>
+          <input id="title-input" type="text" maxlength="80" class="text-input" placeholder="เช่น สุขสันต์วันครบรอบนะคนเก่ง ❤️" />
+        </div>
+
+        <!-- 3. Gift Description (Max 600 chars with live counter & newline preservation) -->
+        <div class="form-group">
+          <label for="message-input" class="form-label">3. รายละเอียด / ข้อความความในใจ 💌</label>
+          <textarea
+            id="message-input"
+            maxlength="600"
+            class="textarea-input"
+            placeholder="เขียนคำอธิบายของขวัญหรือความในใจถึงแฟนตรงนี้ได้เลย (สูงสุด 600 ตัวอักษร)..."
+          ></textarea>
+          <div id="char-counter" class="char-counter-row">0 / 600 ตัวอักษร</div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-save">บันทึกและเตรียมกล่องเซอร์ไพรซ์ 🎁</button>
+          <button id="restore-default-btn" type="button" class="btn-default-reset">ค่าเริ่มต้น</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Box -->
+  <div id="toast-box" class="toast-box" role="status" aria-live="polite">
+    <div id="toast-text" class="toast-inner">บันทึกเรียบร้อยแล้ว</div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. DEFAULT DATA & SAFE SANDBOX STORAGE
+         ======================================================================== */
+      const MAX_DESC_CHARS = 600;
+      const STORAGE_KEY = "surprise_gift_box_v2";
+
+      // Self-contained SVG illustration fallback (no external URLs)
+      const DEFAULT_GIFT_IMAGE =
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+            <defs>
+              <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe5ee"/>
+                <stop offset="100%" stop-color="#fff4d8"/>
+              </linearGradient>
+              <linearGradient id="giftGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff6b9d"/>
+                <stop offset="100%" stop-color="#e6396b"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#bgGrad)"/>
+            <circle cx="76" cy="82" r="20" fill="#ffc2d6" opacity="0.65"/>
+            <circle cx="328" cy="92" r="24" fill="#ffd166" opacity="0.5"/>
+            <circle cx="72" cy="318" r="26" fill="#ffb3c9" opacity="0.55"/>
+            <circle cx="326" cy="308" r="20" fill="#ffc2d6" opacity="0.6"/>
+            <g transform="translate(52, 114) rotate(-3)">
+              <rect x="0" y="0" width="296" height="172" rx="24" fill="url(#giftGrad)" stroke="#ffffff" stroke-width="6"/>
+              <rect x="14" y="14" width="268" height="144" rx="16" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="8 6"/>
+              <text x="148" y="66" font-family="sans-serif" font-size="21" font-weight="700" fill="#ffe7a8" text-anchor="middle">SPECIAL SURPRISE</text>
+              <text x="148" y="106" font-family="sans-serif" font-size="25" font-weight="700" fill="#ffffff" text-anchor="middle">ของขวัญแทนใจชิ้นพิเศษ</text>
+              <text x="148" y="138" font-family="sans-serif" font-size="14" fill="#ffe6ef" text-anchor="middle">ตั้งใจเลือกให้เธอคนเดียวเลยนะ ❤️</text>
+            </g>
+            <path d="M200 72 C190 52, 160 58, 166 84 C171 102, 200 118, 200 118 C200 118, 229 102, 234 84 C240 58, 210 52, 200 72 Z" fill="#ff477e"/>
+          </svg>
+        `);
+
+      const DEFAULT_STATE = {
+        title: "สุขสันต์วันพิเศษนะคนเก่ง ❤️",
+        message:
+          "ขอบคุณที่อยู่ข้างกันและคอยเติมรอยยิ้มให้กันเสมอเลยนะ\n\nของขวัญชิ้นนี้ตั้งใจเลือกมาให้เธอโดยเฉพาะเลย ขอให้ทุกวันของเรามีแต่ความสุข ความอบอุ่น และเสียงหัวเราะแบบนี้ต่อไปเรื่อยๆ นะ รักมากๆ เลยค้าบ 🥰💕",
+        imageUrl: DEFAULT_GIFT_IMAGE
+      };
+
+      // In-memory fallback when sandbox blocks localStorage
+      let memoryFallbackStorage = null;
+      let appState = { ...DEFAULT_STATE };
+      let isBoxOpen = false;
+      let soundEnabled = true;
+
+      function readSavedState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            return JSON.parse(raw);
+          }
+        } catch (_err) {
+          // Sandboxed or restricted storage falls back gracefully to memory
+        }
+        return memoryFallbackStorage;
+      }
+
+      function writeSavedState(stateObj) {
+        const serialized = JSON.stringify(stateObj);
+        memoryFallbackStorage = stateObj;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, serialized);
+        } catch (_err) {
+          // Keep state in memory if quota is exceeded or storage is sandboxed
+        }
+      }
+
+      /* ========================================================================
+         2. DOM REFERENCES
+         ======================================================================== */
+      const closedSection = document.getElementById("closed-section");
+      const openedSection = document.getElementById("opened-section");
+      const giftBoxVisual = document.getElementById("gift-box-visual");
+      const openGiftBtn = document.getElementById("open-gift-btn");
+      const resetBoxBtn = document.getElementById("reset-box-btn");
+      const celebrateMoreBtn = document.getElementById("celebrate-more-btn");
+
+      const displayTitle = document.getElementById("display-title");
+      const displayGiftImg = document.getElementById("display-gift-img");
+      const displayMessage = document.getElementById("display-message");
+
+      const soundToggleBtn = document.getElementById("sound-toggle-btn");
+      const soundOnIcon = document.getElementById("sound-on-icon");
+      const soundOffIcon = document.getElementById("sound-off-icon");
+
+      const settingsModal = document.getElementById("settings-modal");
+      const openSettingsBtn = document.getElementById("open-settings-btn");
+      const closeSettingsBtn = document.getElementById("close-settings-btn");
+      const customizerForm = document.getElementById("customizer-form");
+      const imageFileInput = document.getElementById("image-file-input");
+      const imageUrlInput = document.getElementById("image-url-input");
+      const settingsImgPreview = document.getElementById("settings-img-preview");
+      const titleInput = document.getElementById("title-input");
+      const messageInput = document.getElementById("message-input");
+      const charCounter = document.getElementById("char-counter");
+      const restoreDefaultBtn = document.getElementById("restore-default-btn");
+
+      const toastBox = document.getElementById("toast-box");
+      const toastText = document.getElementById("toast-text");
+
+      /* ========================================================================
+         3. TOAST & UI STATE SYNCHRONIZATION
+         ======================================================================== */
+      let toastTimeout = null;
+      function showToast(message) {
+        toastText.textContent = message;
+        toastBox.classList.add("show");
+        window.clearTimeout(toastTimeout);
+        toastTimeout = window.setTimeout(() => {
+          toastBox.classList.remove("show");
+        }, 2300);
+      }
+
+      function updateCharCounter() {
+        const currentLength = (messageInput.value || "").length;
+        charCounter.textContent = `${currentLength} / ${MAX_DESC_CHARS} ตัวอักษร`;
+        charCounter.classList.toggle("near-limit", currentLength >= MAX_DESC_CHARS - 60);
+      }
+
+      function applyStateToUI() {
+        const safeMessage = (appState.message || "").slice(0, MAX_DESC_CHARS);
+        appState.message = safeMessage;
+
+        displayTitle.textContent = appState.title || DEFAULT_STATE.title;
+        // Preserves newlines and line breaks cleanly with white-space: pre-line
+        displayMessage.textContent = safeMessage;
+
+        displayGiftImg.onerror = () => {
+          displayGiftImg.onerror = null;
+          displayGiftImg.src = DEFAULT_GIFT_IMAGE;
+        };
+        displayGiftImg.src = appState.imageUrl || DEFAULT_GIFT_IMAGE;
+
+        titleInput.value = appState.title || DEFAULT_STATE.title;
+        messageInput.value = safeMessage;
+        settingsImgPreview.onerror = () => {
+          settingsImgPreview.onerror = null;
+          settingsImgPreview.src = DEFAULT_GIFT_IMAGE;
+        };
+        settingsImgPreview.src = appState.imageUrl || DEFAULT_GIFT_IMAGE;
+        imageUrlInput.value =
+          appState.imageUrl && !appState.imageUrl.startsWith("data:") ? appState.imageUrl : "";
+        delete settingsImgPreview.dataset.pendingDataUrl;
+
+        updateCharCounter();
+      }
+
+      function loadInitialState() {
+        const saved = readSavedState();
+        if (saved && typeof saved === "object") {
+          appState = {
+            title: typeof saved.title === "string" && saved.title.trim() ? saved.title : DEFAULT_STATE.title,
+            message:
+              typeof saved.message === "string"
+                ? saved.message.slice(0, MAX_DESC_CHARS)
+                : DEFAULT_STATE.message,
+            imageUrl:
+              typeof saved.imageUrl === "string" && saved.imageUrl.trim()
+                ? saved.imageUrl
+                : DEFAULT_STATE.imageUrl
+          };
+        }
+        applyStateToUI();
+      }
+
+      /* ========================================================================
+         4. WEB AUDIO API MELODY PLAYBACK (ZERO EXTERNAL AUDIO LIBRARIES)
+         ======================================================================== */
+      let audioCtx = null;
+
+      function getAudioContext() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playChimeNote(ctx, freq, startTime, duration, volume) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.03);
+      }
+
+      function playCelebrationMelody() {
+        if (!soundEnabled) return;
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+
+          const now = ctx.currentTime + 0.02;
+          // Sweet major 7th / bright music-box melody notes (Hz)
+          const notes = [
+            { freq: 523.25, offset: 0.0, dur: 0.35, vol: 0.14 },  // C5
+            { freq: 659.25, offset: 0.11, dur: 0.35, vol: 0.14 }, // E5
+            { freq: 783.99, offset: 0.22, dur: 0.38, vol: 0.15 }, // G5
+            { freq: 987.77, offset: 0.33, dur: 0.42, vol: 0.14 }, // B5
+            { freq: 1046.5, offset: 0.45, dur: 0.75, vol: 0.16 }  // C6
+          ];
+
+          notes.forEach((n) => {
+            playChimeNote(ctx, n.freq, now + n.offset, n.dur, n.vol);
+          });
+        } catch (_err) {
+          // Ignore audio restrictions silently
+        }
+      }
+
+      /* ========================================================================
+         5. HEART & CONFETTI PARTICLE SYSTEM (CANVAS + AMBIENT HEARTS)
+         ======================================================================== */
+      function initAmbientHearts() {
+        const container = document.getElementById("ambient-hearts");
+        if (!container) return;
+        container.innerHTML = "";
+
+        const symbols = ["❤️", "💖", "🌸", "✨", "💕"];
+        const total = 16;
+
+        for (let i = 0; i < total; i++) {
+          const el = document.createElement("div");
+          el.className = "bg-particle";
+          el.textContent = symbols[i % symbols.length];
+          el.style.left = `${Math.random() * 96}%`;
+          el.style.fontSize = `${15 + Math.random() * 14}px`;
+          el.style.animationDuration = `${9 + Math.random() * 9}s`;
+          el.style.animationDelay = `${-Math.random() * 12}s`;
+          container.appendChild(el);
+        }
+      }
+
+      const confettiCanvas = document.getElementById("confetti-canvas");
+      const confettiCtx = confettiCanvas.getContext("2d");
+      let particles = [];
+      let rafId = null;
+
+      function resizeConfettiCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        confettiCanvas.width = Math.floor(w * dpr);
+        confettiCanvas.height = Math.floor(h * dpr);
+        confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawHeart(ctx, x, y, size, color, angleDeg, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate((angleDeg * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const topCurve = size * 0.3;
+        ctx.moveTo(0, topCurve);
+        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurve);
+        ctx.bezierCurveTo(-size / 2, (size + topCurve) / 2, 0, (size + topCurve) / 1.35, 0, size);
+        ctx.bezierCurveTo(0, (size + topCurve) / 1.35, size / 2, (size + topCurve) / 2, size / 2, topCurve);
+        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurve);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function stepConfetti() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        confettiCtx.clearRect(0, 0, w, h);
+
+        const nextParticles = [];
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.vRot;
+          p.alpha -= 0.0085;
+
+          if (p.alpha > 0 && p.y < h + 50) {
+            if (p.isHeart) {
+              drawHeart(confettiCtx, p.x, p.y, p.size * 1.25, p.color, p.rotation, p.alpha);
+            } else {
+              confettiCtx.save();
+              confettiCtx.translate(p.x, p.y);
+              confettiCtx.rotate((p.rotation * Math.PI) / 180);
+              confettiCtx.globalAlpha = Math.max(0, p.alpha);
+              confettiCtx.fillStyle = p.color;
+              confettiCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.62);
+              confettiCtx.restore();
+            }
+            nextParticles.push(p);
+          }
+        }
+
+        particles = nextParticles;
+
+        if (particles.length > 0) {
+          rafId = window.requestAnimationFrame(stepConfetti);
+        } else {
+          rafId = null;
+          confettiCtx.clearRect(0, 0, w, h);
+        }
+      }
+
+      function launchCelebrationBurst() {
+        const palette = ["#ff477e", "#ff759f", "#ffa6c1", "#ffd166", "#ffb703", "#f472b6", "#c084fc"];
+        const originX = window.innerWidth / 2;
+        const originY = window.innerHeight * 0.48;
+
+        for (let i = 0; i < 95; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 4.5 + Math.random() * 12.5;
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.5,
+            size: 7 + Math.random() * 7,
+            color: palette[i % palette.length],
+            isHeart: Math.random() > 0.42,
+            rotation: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 11,
+            gravity: 0.24,
+            drag: 0.984,
+            alpha: 1
+          });
+        }
+
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(stepConfetti);
+        }
+      }
+
+      /* ========================================================================
+         6. OPEN / RESET SEQUENCE (EXCLUSIVELY VIA THE "Open" BUTTON)
+         ======================================================================== */
+      function openGiftBox() {
+        if (isBoxOpen) return;
+        isBoxOpen = true;
+
+        playCelebrationMelody();
+        giftBoxVisual.classList.add("is-open");
+        openGiftBtn.classList.add("is-fading");
+        launchCelebrationBurst();
+
+        window.setTimeout(() => {
+          closedSection.classList.add("is-hidden");
+          openedSection.classList.remove("is-hidden");
+          void openedSection.offsetWidth;
+          openedSection.classList.add("visible");
+        }, 520);
+      }
+
+      function resetGiftBox() {
+        isBoxOpen = false;
+        openedSection.classList.remove("visible");
+
+        window.setTimeout(() => {
+          openedSection.classList.add("is-hidden");
+          closedSection.classList.remove("is-hidden");
+          giftBoxVisual.classList.remove("is-open");
+          openGiftBtn.classList.remove("is-fading");
+        }, 280);
+      }
+
+      // Opening happens ONLY when clicking the "Open" button
+      openGiftBtn.addEventListener("click", openGiftBox);
+
+      // Clicking the gift box visual itself intentionally does NOT open it
+      giftBoxVisual.addEventListener("click", (e) => {
+        e.preventDefault();
+      });
+
+      resetBoxBtn.addEventListener("click", resetGiftBox);
+
+      celebrateMoreBtn.addEventListener("click", () => {
+        playCelebrationMelody();
+        launchCelebrationBurst();
+      });
+
+      /* ========================================================================
+         7. SOUND TOGGLE & SETTINGS MODAL EVENTS
+         ======================================================================== */
+      soundToggleBtn.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.classList.toggle("muted", !soundEnabled);
+        soundOnIcon.style.display = soundEnabled ? "block" : "none";
+        soundOffIcon.style.display = soundEnabled ? "none" : "block";
+        if (soundEnabled) {
+          getAudioContext();
+        }
+        showToast(soundEnabled ? "เปิดเสียงเอฟเฟกต์แล้ว 🎵" : "ปิดเสียงเอฟเฟกต์แล้ว 🔇");
+      });
+
+      function openSettingsModal() {
+        applyStateToUI();
+        settingsModal.classList.add("open");
+      }
+
+      function closeSettingsModal() {
+        settingsModal.classList.remove("open");
+      }
+
+      openSettingsBtn.addEventListener("click", openSettingsModal);
+      closeSettingsBtn.addEventListener("click", closeSettingsModal);
+
+      settingsModal.addEventListener("click", (e) => {
+        if (e.target === settingsModal) {
+          closeSettingsModal();
+        }
+      });
+
+      imageFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target && ev.target.result;
+          if (typeof dataUrl === "string") {
+            settingsImgPreview.src = dataUrl;
+            settingsImgPreview.dataset.pendingDataUrl = dataUrl;
+            imageUrlInput.value = "";
+            showToast("เลือกรูปภาพเรียบร้อยแล้ว ✨");
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      imageUrlInput.addEventListener("input", (e) => {
+        const typedUrl = (e.target.value || "").trim();
+        delete settingsImgPreview.dataset.pendingDataUrl;
+        settingsImgPreview.src = typedUrl || appState.imageUrl || DEFAULT_GIFT_IMAGE;
+      });
+
+      messageInput.addEventListener("input", () => {
+        if (messageInput.value.length > MAX_DESC_CHARS) {
+          messageInput.value = messageInput.value.slice(0, MAX_DESC_CHARS);
+        }
+        updateCharCounter();
+      });
+
+      customizerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const nextTitle = (titleInput.value || "").trim() || DEFAULT_STATE.title;
+        const nextMessage = (messageInput.value || "").slice(0, MAX_DESC_CHARS);
+        const pendingUpload = settingsImgPreview.dataset.pendingDataUrl;
+        const nextUrl = (imageUrlInput.value || "").trim();
+
+        let nextImage = appState.imageUrl || DEFAULT_GIFT_IMAGE;
+        if (pendingUpload) {
+          nextImage = pendingUpload;
+        } else if (nextUrl) {
+          nextImage = nextUrl;
+        }
+
+        appState = {
+          title: nextTitle,
+          message: nextMessage,
+          imageUrl: nextImage
+        };
+
+        writeSavedState(appState);
+        applyStateToUI();
+        closeSettingsModal();
+        resetGiftBox();
+        showToast("บันทึกเซอร์ไพรซ์เรียบร้อยแล้ว 🎁");
+      });
+
+      restoreDefaultBtn.addEventListener("click", () => {
+        appState = { ...DEFAULT_STATE };
+        writeSavedState(appState);
+        applyStateToUI();
+        showToast("รีเซ็ตเป็นค่าเริ่มต้นแล้ว");
+      });
+
+      /* ========================================================================
+         8. BOOTSTRAP
+         ======================================================================== */
+      window.addEventListener("resize", resizeConfettiCanvas);
+      window.addEventListener("DOMContentLoaded", () => {
+        resizeConfettiCanvas();
+        loadInitialState();
+        initAmbientHearts();
+      });
+    })();
+  </script>
+</body>
+</html>
